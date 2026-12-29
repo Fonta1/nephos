@@ -38,7 +38,7 @@ def main() -> None:
     """Train one model with the bands chosen on the command line."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--bands", choices=BANDS, required=True)
-    parser.add_argument("--epochs", type=int, default=30)
+    parser.add_argument("--epochs", type=int, default=50)
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--quick-test", action="store_true")
     parser.add_argument("--seed", type=int, default=0)
