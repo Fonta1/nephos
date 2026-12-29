@@ -41,9 +41,11 @@ def main() -> None:
     parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--quick-test", action="store_true")
+    parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
-    seed_everything(0, workers=True)
+    run_name = f"reference-{args.bands}-seed{args.seed}"
+    seed_everything(args.seed, workers=True)
     bands = BANDS[args.bands]
     task = SemanticSegmentation(
         model="unet",
@@ -58,11 +60,12 @@ def main() -> None:
         max_epochs=args.epochs,
         accelerator="gpu",
         precision="bf16-mixed",
-        logger=CSVLogger("logs", name=f"reference-{args.bands}"),
+        logger=CSVLogger("logs", name=run_name),
         callbacks=ModelCheckpoint(
-            dirpath=f"checkpoints/reference-{args.bands}", monitor="val_loss"
+            dirpath=f"checkpoints/{run_name}", monitor="val_loss"
         ),
         fast_dev_run=5 if args.quick_test else False,
+        log_every_n_steps=10,
     )
     trainer.fit(
         task,
