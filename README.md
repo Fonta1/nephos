@@ -1,4 +1,5 @@
 # nephos
+[![CI](https://github.com/Fonta1/nephos/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Fonta1/nephos/actions/workflows/ci.yml)
 
 Cloud segmentation in Sentinel-2 images. Two questions:
 
