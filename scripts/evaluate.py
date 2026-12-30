@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 import torch
-from torchgeo.trainers import SemanticSegmentation
+from torchgeo.tasks import SemanticSegmentation
 from train_reference import BANDS, make_loader
 
 from nephos.metrics import confusion_matrix

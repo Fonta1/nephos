@@ -1,2 +1,1 @@
-def hello() -> str:
-    return "Hello from nephos!"
+"""Cloud segmentation in Sentinel-2 images."""

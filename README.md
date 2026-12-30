@@ -5,7 +5,7 @@ Cloud segmentation in Sentinel-2 images. Two questions:
 1. Do the 13 Sentinel-2 bands segment clouds better than RGB alone?
 2. Does the answer hold in places the model has never seen at training time?
 
-**Short answer:** yes to both. The 13 bands score higher on every class, most clearly on cloud shadow, and the advantage remains on new places. In addition, 56% of the benchmark's test patches overlap with training patches, but there is no clear evidence that this inflates the scores.
+**Short answer:** yes to the first, and partly to the second. The 13 bands score higher on every class, most clearly on cloud shadow, although on thin cloud the gain is within the spread between seeds. On new places, the gain holds for shadow and clear sky, while for thick and thin cloud it is within that spread. In addition, 56% of the benchmark's test patches overlap with training patches, but there is no clear evidence that this inflates the scores.
 
 ## Results
 
@@ -38,8 +38,8 @@ MCC on the test patches that overlap with training patches (less than 5 km, 310 
 | RGB | new places | 0.737 ± 0.011 | 0.803 ± 0.015 | 0.511 ± 0.025 | 0.606 ± 0.025 |
 | RGB | gap, 95% interval | -0.039 to +0.043 | -0.019 to +0.047 | -0.053 to +0.097 | -0.054 to +0.053 |
 
-- **The gain on shadow remains on new places:** 0.661 with 13 bands against 0.606 with RGB.
-- **There is no clear effect of the overlap.** Seven of the eight intervals include zero, and the eighth excludes it only narrowly.
+- **The gain on shadow and clear sky remains on new places:** MCC is 0.661 with 13 bands against 0.606 with RGB for shadow, and 0.770 against 0.737 for clear sky. For thick and thin cloud, the ranges overlap.
+- **There is no clear effect of the overlap.** Seven of the eight 95% bootstrap intervals include zero, and the eighth excludes it only narrowly.
 
 ## Data checks
 
@@ -47,11 +47,9 @@ The data is Cloud-S2 from [Copernicus-Bench](https://huggingface.co/datasets/wan
 
 - **Padding labelled as clear.** Every patch is padded from 509 × 509 to 512 × 512 pixels with zeros, and the mask marks these pixels as clear. Here they are ignored in training and evaluation.
 - **Overlap between splits.** 310 of the 551 test patches (56%) and 335 of the 567 validation patches (59%) lie within 5 km of a training patch, about the width of one patch. Apart from the scene below, they show the same places on different dates. The official splits are used unchanged.
+- **One scene labelled twice.** The same scene, from the same date, appears in both the training and the validation set, with slightly different masks along cloud edges and in small shadows. Even expert labels are ambiguous there.
 
 ![The same scene with its two masks](figures/two_masks.png)
-
-- **One scene labelled twice.** The same scene, from the same date, appears in both the training and the validation set, with slightly different masks along cloud edges and in small shadows. Even expert labels are ambiguous there.
-- **Effect of the overlap.** MCC is slightly higher on overlapping test patches for most classes. However, seven of the eight 95% bootstrap intervals of this gap include zero, and the eighth excludes it only narrowly.
 
 ## Method
 
