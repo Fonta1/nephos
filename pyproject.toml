@@ -1,7 +1,7 @@
 [project]
 name = "nephos"
 version = "0.1.0"
-description = "Add your description here"
+description = "Cloud segmentation in Sentinel-2 images."
 readme = "README.md"
 authors = [
     { name = "Michele Fontanesi", email = "73950436+Fonta1@users.noreply.github.com" }
